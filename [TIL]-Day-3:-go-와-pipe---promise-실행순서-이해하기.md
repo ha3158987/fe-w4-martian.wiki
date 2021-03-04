@@ -38,7 +38,7 @@ const pipe = (...fns) => arg => fns.reduce((arg, fn) => fn(arg), arg);
 const go = (arg, ...rest) => rest.reduce((arg, fn) => fn(arg), arg);
 
 pipe(f1, f2, f3)(5); //11
-go(5, [f1, f2, f3]); //11
+go(5, f1, f2, f3); //11
 
 ```
 즉, pipe함수와 go함수의 가장 큰 차이는 **무엇을 리턴 하는지**에 있다고 생각된다. <br>
@@ -64,17 +64,20 @@ const firstPromise = new Promise((resolve, reject) => {
 
 firstPromise
     .then((data2) => {
-      console.log("data2:", data2);
+      console.log('data2:', data2);
       return new Promise((resolve) => 
+      console.log('resolve:', resolve);
       setTimeout(() => resolve(data2 + 1), 2000));
     })
-    .then((result) => console.log('final', result));
+    .then((result) => console.log('final:', result));
 
 
 //Promise {<pending>}
 //data2: 1
-//final 2
+//final: 2
 ```
+firstPromise의 resolve 콜백함수는 then이 되어 1을 data2로 전달받는다. <br>
+그리고 새로운 프로미스를 반환받아 
 
 --------
 # Reference 
