@@ -1,3 +1,22 @@
+# 진수변환 메소드 
+다음부터는 메소드 검색에 시간 버리지 않기❗️
+```js
+//문자열 -> 10진수 
+문자열.charCodeAt(인덱스)
+
+//10진수 -> 16진수
+10진수.toString(16)
+
+//16진수 -> 10진수 
+parseInt(16진수, 16)
+
+//10진수 -> 문자열
+String.fromCharCode(10진수, 10진수, 10진수...)// -> 한글자씩 인자로 전달하면 각각 변환되어서 합쳐진다. 
+```
+참고: <a href="https://codingsalon.tistory.com/74#comment12657412">이브의 코딩쌀롱✨</a>
+
+--------
+
 아무래도 함수형 프로그래밍을 하다보면 pipe가 꼭 한번씩 언급되는 것 같다.<br>
 제대로 pipe 함수를 써보고 싶기도 하고, 들어는 봤지만 완전히 이해를 못하고 있던 터라 <br>
 이브랑 pipe 함수를 어떻게 람다표기법으로 바꿔야할지 얘기해보면서 알게된 go함수와 pipe함수를 정리해볼까 한다. 🌷<br>
@@ -129,5 +148,6 @@ square(10)
 
 --------
 # Reference 
+https://codingsalon.tistory.com/74#comment12657412
 https://www.inflearn.com/course/%ED%95%A8%EC%88%98%ED%98%95-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/lecture/6781?tab=curriculum
 https://www.inflearn.com/course/%ED%95%A8%EC%88%98%ED%98%95-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/lecture/6798?tab=curriculum&speed=1.25
