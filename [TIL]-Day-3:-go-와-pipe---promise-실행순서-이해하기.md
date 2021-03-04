@@ -1,0 +1,81 @@
+아무래도 함수형 프로그래밍을 하다보면 pipe가 꼭 한번씩 언급되는 것 같다.<br>
+제대로 pipe 함수를 써보고 싶기도 하고, 들어는 봤지만 완전히 이해를 못하고 있던 터라 <br>
+이브랑 pipe 함수를 어떻게 람다표기법으로 바꿔야할지 얘기해보면서 알게된 go함수와 pipe함수를 정리해볼까 한다. 🌷<br>
+
+---------
+
+# pipe 함수란...? 
+유인동님에 의하면 pipe의 추상화된 버전이 reduce이고, <br>
+pipe는 "함수들"이라는 배열을 통해서 인자를 연속적으로 적용하고, 최종결과로 축약한 것이라고 볼 수 있다고 한다. <br>
+pipe의 실행결과는 "**함수**"이다. 즉, **함수를 리턴하는 함수이다.** 
+```js
+//파이프 함수 만들기
+function pipe() {
+  const fns = [...arguments];
+  return function(arg) {
+    return fns.reduce((arg, fn) => fn(arg), arg);
+  }
+}
+```
+이걸 람다 표기법으로 변경하면 아래와 같은 코드가 된다. 
+```js
+const pipe = (...fns) => arg => fns.reduce((arg, fn) => fn(arg), arg);
+```
+
+# go 함수란...?
+go함수는 첫번째 인자로 "**인자**"를 받고, 두번째 인자부터 함수들을 받아서 **결과를 바로 만드는 함수**이다. 
+마찬가지로 go함수를 람다 표기법으로 만들면 아래와 같은 코드가 된다. 
+```js
+const go = (arg, ...rest) => rest.reduce((arg, fn) => fn(arg), arg);
+```
+# pipe함수 vs. go함수
+```js
+const f1 = n => n + 1;
+const f2 = n => n + 2;
+const f3 = n => n + 3;
+
+const pipe = (...fns) => arg => fns.reduce((arg, fn) => fn(arg), arg);
+const go = (arg, ...rest) => rest.reduce((arg, fn) => fn(arg), arg);
+
+pipe(f1, f2, f3)(5); //11
+go(5, [f1, f2, f3]); //11
+
+```
+즉, pipe함수와 go함수의 가장 큰 차이는 **무엇을 리턴 하는지**에 있다고 생각된다. <br>
+(물론 인자를 넘겨주는 모양새도 다르긴 하지만)go함수는 실행된 결과를 바로 반환하는 반면, pipe는 
+```js
+const pipeLine1 = pipe(f1, f2, f3)(3);
+const pipeLine2 = pipe(f3, f4, f5)(4);
+```
+↑ 이렇게 변수에 담아서 연속되는 함수실행의 패턴을 만들 수가 있는 것이다...!
+
+이번에 이브 덕분에 이 부분에 대해서 정말 많이 배웠다! 땡큐 이브🌸 
+
+-------
+
+# Promise 실행순서 이해하기
+5초에 한번씩 화성에 신호(문자열)를 보내려면 비동기로 실행해야 하는데<br>
+막상 코드로 구현을 하려고 하니 아직 Promise의 실행흐름이 명확히 그려지지를 않아 크롱이 주신 예제를 돌려보았다. 
+```js
+const firstPromise = new Promise((resolve, reject) => {
+   setTimeout(() => resolve(1), 2000);
+});
+
+
+firstPromise
+    .then((data2) => {
+      console.log("data2:", data2);
+      return new Promise( (resolve) => 
+      setTimeout(() => resolve(data2 + 1), 2000));
+    })
+    .then((result) => console.log('final', result));
+
+
+//Promise {<pending>}
+//data2: 1
+//final 2
+```
+
+--------
+# Reference 
+https://www.inflearn.com/course/%ED%95%A8%EC%88%98%ED%98%95-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/lecture/6781?tab=curriculum
