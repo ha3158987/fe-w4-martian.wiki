@@ -72,17 +72,62 @@ firstPromise
     })
     .then((result) => console.log('final:', result));
 
-
-//Promise {<pending>}
-//data2: 1
-//resolve: ƒ () { [native code] }
-//final: 2
+/* 실행순서
+Promise {<pending>}
+data2: 1
+resolve: ƒ () { [native code] }
+final: 2
+*/
 ```
 log 순서를 보면 기재된 순서와 똑같이 data2 -> resolve -> final이 출력되었다. <br>
-이처럼 Promise는 비동기 함수들의 실행순서를 보장해준다. <br>
+이처럼 Promise는 비동기 함수들의 실행순서를 보장해줌으로써 제어할 수 있게 해준다. <br>
 firstPromise의 resolve 콜백함수는 then이 되어 1을 data2로 전달받는다. <br>
 
+유인동님 강의에서 또 다른 예제를 실행해보니 실행순서가 조금 더 잘보인다.
+```js
+function square(a) {
+    return new Promise(function(resolve) {
+    setTimeout(function() {
+        resolve(a * a);
+    }, 1000); 
+    });
+}
+
+console.log(1);
+square(10).then(function(res) {
+    console.log(2);
+    console.log(res);
+}); 
+console.log(3);
+
+
+/* 실행순서
+1
+3
+2
+100
+*/
+```
+코드가 작성된 순서대로(위에서 아래로) 실행되는 것이 아니라, 동기코드 → 비동기코드 순서대로 실행이 된다.<br>
+그래서 위 예제에서는 3이 2보다 먼저 출력이 되는데, 만약 1 → 2 → 3 순서로 출력을 하고자 한다면 아래와 같이 수정해야 한다. <br>
+```js
+console.log(1);
+square(10)
+.then(function(res) {
+    console.log(2);
+    console.log(res);
+})
+.then(() => console.log(3))
+
+/* 실행순서
+1
+2
+100
+3
+*/
+```
 
 --------
 # Reference 
 https://www.inflearn.com/course/%ED%95%A8%EC%88%98%ED%98%95-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/lecture/6781?tab=curriculum
+https://www.inflearn.com/course/%ED%95%A8%EC%88%98%ED%98%95-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%B0%8D/lecture/6798?tab=curriculum&speed=1.25
