@@ -64,20 +64,24 @@ const firstPromise = new Promise((resolve, reject) => {
 
 firstPromise
     .then((data2) => {
-      console.log('data2:', data2);
-      return new Promise((resolve) => 
-      console.log('resolve:', resolve);
-      setTimeout(() => resolve(data2 + 1), 2000));
+       console.log('data2:', data2);
+       return new Promise((resolve) => {
+         console.log('resolve:', resolve);
+         setTimeout(() => resolve(data2 + 1), 2000);
+      })
     })
     .then((result) => console.log('final:', result));
 
 
 //Promise {<pending>}
 //data2: 1
+//resolve: ƒ () { [native code] }
 //final: 2
 ```
+log 순서를 보면 기재된 순서와 똑같이 data2 -> resolve -> final이 출력되었다. <br>
+이처럼 Promise는 비동기 함수들의 실행순서를 보장해준다. <br>
 firstPromise의 resolve 콜백함수는 then이 되어 1을 data2로 전달받는다. <br>
-그리고 새로운 프로미스를 반환받아 
+
 
 --------
 # Reference 
