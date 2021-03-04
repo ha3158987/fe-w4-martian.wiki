@@ -65,7 +65,7 @@ const firstPromise = new Promise((resolve, reject) => {
 firstPromise
     .then((data2) => {
       console.log("data2:", data2);
-      return new Promise( (resolve) => 
+      return new Promise((resolve) => 
       setTimeout(() => resolve(data2 + 1), 2000));
     })
     .then((result) => console.log('final', result));
