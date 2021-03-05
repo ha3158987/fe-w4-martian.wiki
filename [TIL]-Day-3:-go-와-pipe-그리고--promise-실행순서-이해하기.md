@@ -102,6 +102,33 @@ log 순서를 보면 기재된 순서와 똑같이 data2 -> resolve -> final이 
 이처럼 Promise는 비동기 함수들의 실행순서를 보장해줌으로써 제어할 수 있게 해준다. <br>
 firstPromise의 resolve 콜백함수는 then이 되어 1을 data2로 전달받는다. <br>
 
+위 로직을 응용해서 예제를 만들어보았다. 
+```js
+function print (str){
+    console.log(str);
+}
+
+const practice = new Promise((res, rej) => {
+    setTimeout(() => res("helloooo"), 2000);
+});
+
+
+practice
+  .then((receivedStr) => {
+    console.log("뭐 받았니?");
+    return new Promise((res) => {
+        setTimeout(() => res(`${receivedStr} Dico`), 2000);
+    })
+})
+  .then((result) => console.log("출력결과:", result)); 
+
+/* 실행순서
+Promise {<pending>}
+뭐 받았니?
+출력결과: helloooo Dico
+*/
+```
+
 유인동님 강의에서 또 다른 예제를 실행해보니 실행순서가 조금 더 잘보인다.
 ```js
 function square(a) {
