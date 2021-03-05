@@ -104,10 +104,6 @@ firstPromise의 resolve 콜백함수는 then이 되어 1을 data2로 전달받�
 
 위 로직을 응용해서 예제를 만들어보았다. 
 ```js
-function print (str){
-    console.log(str);
-}
-
 const practice = new Promise((res, rej) => {
     setTimeout(() => res("helloooo"), 2000);
 });
